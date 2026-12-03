@@ -15,6 +15,7 @@ class LoginController < ApplicationController
       # ログイン成功
       session[:shain_id] = shain.shaincd
       session.delete(:sale_draft)
+      CUSTOM_LOGGER.info("ログイン shaincd=" + shain.shaincd.to_s)
       redirect_to index_sale_path
     else
       # ログイン失敗

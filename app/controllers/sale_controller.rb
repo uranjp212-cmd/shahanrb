@@ -105,6 +105,7 @@ class SaleController < ApplicationController
         shahanhdr.shahandtls.destroy_all
         shahanhdr.destroy
       end
+      CUSTOM_LOGGER.warn("社員番号 #{shaincd}の受注番号 #{juchuno} を削除しました")
       flash[:notice] = "受注番号 #{juchuno} を削除しました。"
     else
       flash[:alert] = "削除対象の受注が見つかりませんでした。"
@@ -357,6 +358,7 @@ class SaleController < ApplicationController
         # 修正の場合：既存の明細（W_SHAHANDTL）を一旦全削除（作り直し）
         shahanhdr.shahandtls.destroy_all
         maxjuchuno = shahanhdr.juchuno
+        CUSTOM_LOGGER.warn("社員番号 #{shaincd}の受注番号 #{juchuno} を更新しました")
     else
         # 新規の場合：受注番号を発行してヘッダーを作成
         maxjuchuno = Mpls::Shahanhdr.where(shaincd: shaincd).maximum(:juchuno)
@@ -379,6 +381,7 @@ class SaleController < ApplicationController
           shakbn: SHAKBN,
           shastabi: yyyymmdd
           )
+          CUSTOM_LOGGER.warn("社員番号 #{shaincd}の受注番号 #{maxjuchuno} を登録しました")
     end
       if olddelivno > 0
         shahandlv = Mpls::Shahandlv.find_by(shaincd: shaincd, delivno: olddelivno)
